@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>禾鼎手作甜品選物｜天然．簡單．健康 養生甜品團購網</title>
+  <!-- 載入 Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 載入 Google Fonts: Noto Sans TC, Noto Serif TC & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF6F0',
+            oat: '#F2EBE0',
+            coffee: '#5C4033',
+            coffeeLight: '#856A5D',
+            caramel: '#D97736',
+            caramelDark: '#B85E22',
+            sage: '#6B7F59',
+            sageDark: '#536643',
+            berry: '#9E4747'
+          },
+          fontFamily: {
+            sans: ['"Noto Sans TC"', 'Inter', 'sans-serif'],
+            serif: ['"Noto Serif TC"', 'serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FAF6F0;
+      color: #5C4033;
+      font-family: 'Noto Sans TC', 'Inter', sans-serif;
+      scroll-behavior: smooth;
+    }
+    .paper-pattern {
+      background-image: radial-gradient(#e4dacb 0.8px, transparent 0.8px);
+      background-size: 16px 16px;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-caramel selection:text-white">
+
+  <!-- 頂部公告列 -->
+  <div class="bg-coffee text-cream text-xs sm:text-sm py-2 px-4 text-center tracking-wide">
+    🌿 天然食材．無添加．加熱即食 ｜ 團購滿 <span class="font-bold text-amber-300 underline underline-offset-2">NT$ 799</span> 享冷凍宅配免運（或選台中北屯面交自取免運費）！
+  </div>
+
+  <!-- 導覽列 Header -->
+  <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur-md border-b border-[#E5DCCE] shadow-xs">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-3">
+      <!-- 品牌 Logo -->
+      <a href="#" class="flex items-center gap-2.5 group">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-coffee flex items-center justify-center text-cream shadow-xs group-hover:scale-105 transition-transform">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+          </svg>
+        </div>
+        <div>
+          <span class="font-serif text-lg sm:text-xl font-bold tracking-wider text-coffee block leading-tight">禾鼎手作甜品選物</span>
+          <span class="text-[11px] sm:text-xs text-coffeeLight tracking-widest block">天然．簡單．健康</span>
+        </div>
+      </a>
+
+      <!-- 桌機版分類選單 -->
+      <nav class="hidden lg:flex items-center gap-1.5 bg-oat/85 p-1.5 rounded-full border border-[#E5DCCE]">
+        <button onclick="filterProducts('all')" data-cat="all" class="cat-btn active px-4 py-1.5 rounded-full text-sm font-medium transition-all bg-coffee text-white shadow-xs">
+          全部商品 (8)
+        </button>
+        <button onclick="filterProducts('soup_combo')" data-cat="soup_combo" class="cat-btn px-4 py-1.5 rounded-full text-sm font-medium text-coffee hover:bg-white/70 transition-all">
+          招牌甜湯/綜合
+        </button>
+        <button onclick="filterProducts('cooked_toppings')" data-cat="cooked_toppings" class="cat-btn px-4 py-1.5 rounded-full text-sm font-medium text-coffee hover:bg-white/70 transition-all">
+          百搭熟料系列
+        </button>
+        <button onclick="filterProducts('drink_ice')" data-cat="drink_ice" class="cat-btn px-4 py-1.5 rounded-full text-sm font-medium text-coffee hover:bg-white/70 transition-all">
+          鮮榨飲品冰磚
+        </button>
+      </nav>
+
+      <!-- 右側按鈕區：店長圖庫預覽 & 購物車 -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button onclick="toggleManagerDrawer(true)" class="inline-flex items-center gap-1.5 text-xs font-medium text-coffee hover:text-caramelDark bg-oat hover:bg-[#E7DDD0] border border-[#DED3C3] px-3 py-2 rounded-full transition-colors" title="本機上傳海報預覽與 GitHub 檔名對照">
+          <svg class="w-4 h-4 text-caramel" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+          </svg>
+          <span class="hidden sm:inline">店長圖庫管理</span>
+          <span class="sm:hidden">圖庫</span>
+        </button>
+
+        <button onclick="toggleCart(true)" class="relative inline-flex items-center gap-2 bg-caramel hover:bg-caramelDark text-white px-4 py-2.5 rounded-full font-medium text-sm shadow-xs active:scale-95 transition-all">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+          </svg>
+          <span class="hidden sm:inline">購物車</span>
+          <span id="cart-badge" class="bg-white text-caramelDark text-xs font-bold px-2 py-0.5 rounded-full min-w-[22px] text-center">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 手機與平板版分類橫向滑動列 -->
+    <div class="lg:hidden flex items-center gap-2 px-4 py-2.5 overflow-x-auto no-scrollbar border-t border-[#ECE4D8] bg-cream">
+      <button onclick="filterProducts('all')" data-cat="all" class="cat-btn active shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-coffee text-white">
+        全部商品 (8)
+      </button>
+      <button onclick="filterProducts('soup_combo')" data-cat="soup_combo" class="cat-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-oat text-coffee">
+        招牌甜湯/綜合
+      </button>
+      <button onclick="filterProducts('cooked_toppings')" data-cat="cooked_toppings" class="cat-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-oat text-coffee">
+        百搭熟料系列
+      </button>
+      <button onclick="filterProducts('drink_ice')" data-cat="drink_ice" class="cat-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-oat text-coffee">
+        鮮榨飲品冰磚
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero 橫幅區塊 -->
+  <section class="paper-pattern border-b border-[#E5DCCE]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-14">
+      <div class="bg-white/95 rounded-3xl p-6 sm:p-10 md:p-12 shadow-xs border border-[#E8DEC9] grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <!-- 左側文案 -->
+        <div class="lg:col-span-7 space-y-5">
+          <div class="inline-flex items-center gap-2 bg-sage/15 text-sageDark px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium">
+            <span>🍃 嚴選原豆．古法熬煮．真空鎖鮮</span>
+          </div>
+          <h1 class="font-serif text-3xl sm:text-4xl md:text-[42px] font-bold text-coffee leading-snug">
+            一包暖心的天然好滋味，<br class="hidden sm:inline" />
+            <span class="text-caramel">加熱即食</span> 輕鬆享受手作甜品
+          </h1>
+          <p class="text-coffeeLight text-sm sm:text-base leading-relaxed max-w-2xl">
+            不用泡豆熬煮數小時！禾鼎嚴選飽滿紅豆、綠豆、薏仁，搭配 Q 彈手作地瓜圓芋圓、熟粉圓、綜合配料包、古法銀耳蓮子湯與鮮榨檸檬冰磚。3 分鐘就能端出一碗療癒系養生點心。
+          </p>
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a href="#products-section" class="inline-flex items-center gap-2 bg-caramel hover:bg-caramelDark text-white font-medium px-6 py-3 rounded-full shadow-xs transition-all active:scale-95">
+              <span>立即選購甜品</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </a>
+            <button onclick="toggleManagerDrawer(true)" class="inline-flex items-center gap-1.5 bg-oat hover:bg-[#E5DCCE] text-coffee font-medium px-5 py-3 rounded-full text-sm transition-colors">
+              <span>🖼️ 預覽本機海報圖 / 部署指南</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 右側特色徽章卡片 -->
+        <div class="lg:col-span-5 grid grid-cols-2 gap-3.5 sm:gap-4">
+          <div class="bg-cream rounded-2xl p-4 sm:p-5 border border-[#E8DEC9] flex flex-col justify-between">
+            <div class="w-10 h-10 rounded-full bg-sage/15 text-sage flex items-center justify-center mb-3">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            </div>
+            <div>
+              <h3 class="font-bold text-coffee text-sm sm:text-base">天然食材無添加</h3>
+              <p class="text-xs text-coffeeLight mt-1">無防腐劑與人工香料，保留穀物與芋頭自然香氣。</p>
+            </div>
+          </div>
+          <div class="bg-cream rounded-2xl p-4 sm:p-5 border border-[#E8DEC9] flex flex-col justify-between">
+            <div class="w-10 h-10 rounded-full bg-caramel/15 text-caramel flex items-center justify-center mb-3">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            </div>
+            <div>
+              <h3 class="font-bold text-coffee text-sm sm:text-base">加熱即可食用</h3>
+              <p class="text-xs text-coffeeLight mt-1">隔水加熱或微波即食，冰涼搭配鮮奶豆漿也超順口。</p>
+            </div>
+          </div>
+          <div class="bg-cream rounded-2xl p-4 sm:p-5 border border-[#E8DEC9] flex flex-col justify-between">
+            <div class="w-10 h-10 rounded-full bg-berry/15 text-berry flex items-center justify-center mb-3">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+            </div>
+            <div>
+              <h3 class="font-bold text-coffee text-sm sm:text-base">一包多種創意吃法</h3>
+              <p class="text-xs text-coffeeLight mt-1">早餐豆漿、下午茶優格、宵夜暖甜湯每天換口味。</p>
+            </div>
+          </div>
+          <div class="bg-cream rounded-2xl p-4 sm:p-5 border border-[#E8DEC9] flex flex-col justify-between">
+            <div class="w-10 h-10 rounded-full bg-amber-500/15 text-amber-700 flex items-center justify-center mb-3">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+            <div>
+              <h3 class="font-bold text-coffee text-sm sm:text-base">團購超值優惠價</h3>
+              <p class="text-xs text-coffeeLight mt-1">滿 NT$799 享冷凍免運，或選台中北屯面交自取免運。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 商品列表主區塊 -->
+  <main id="products-section" class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-10 sm:py-14">
+    <!-- 標題與搜尋列 -->
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+      <div>
+        <span class="text-xs font-bold tracking-widest text-caramel uppercase">HANDCRAFTED WELLNESS DESSERTS</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-coffee mt-1">精選甜品與手作配料</h2>
+      </div>
+      <div class="relative w-full sm:w-72">
+        <input type="text" id="search-input" oninput="handleSearch(this.value)" placeholder="搜尋品項或吃法（如：鮮奶、芋圓、冰磚）..." class="w-full pl-10 pr-4 py-2.5 rounded-full bg-white border border-[#DED3C3] text-sm text-coffee placeholder-coffeeLight/70 focus:outline-none focus:border-caramel focus:ring-2 focus:ring-caramel/20" />
+        <svg class="w-4 h-4 text-coffeeLight absolute left-3.5 top-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+        </svg>
+      </div>
+    </div>
+
+    <!-- 商品網格容器 -->
+    <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <!-- 由 JavaScript 動態渲染 8 項商品卡片 -->
+    </div>
+
+    <!-- 無搜尋結果提示 -->
+    <div id="empty-search" class="hidden text-center py-16 bg-white rounded-3xl border border-[#E8DEC9]">
+      <p class="text-coffee text-lg font-medium">找不到符合關鍵字的甜品耶 🍵</p>
+      <button onclick="resetFilters()" class="mt-4 px-5 py-2 rounded-full bg-caramel text-white text-sm hover:bg-caramelDark transition-colors">顯示全部 8 款商品</button>
+    </div>
+  </main>
+
+  <!-- 頁尾 Footer -->
+  <footer class="bg-oat border-t border-[#E2D8C9] mt-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-coffeeLight">
+        <div class="flex items-center gap-2">
+          <span class="font-serif font-bold text-coffee text-base">禾鼎手作甜品選物</span>
+          <span>｜ 天然．簡單．健康</span>
+        </div>
+        <div class="flex items-center gap-4">
+          <button onclick="toggleManagerDrawer(true)" class="text-coffee hover:text-caramelDark underline underline-offset-4 font-medium">
+            店長圖庫管理 & GitHub 部署說明
+          </button>
+          <span>© 2026 禾鼎手作甜品選物</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== 商品詳情與創意吃法放大彈窗 (Lightbox) ==================== -->
+  <div id="detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
+    <div class="bg-cream rounded-3xl max-w-3xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-[#E2D8C9] relative">
+      <button onclick="closeDetailModal()" class="sticky top-4 float-right mr-4 mt-4 z-10 w-10 h-10 rounded-full bg-white/95 hover:bg-white text-coffee flex items-center justify-center shadow-md border border-[#E2D8C9] transition-transform hover:scale-105">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+      <div id="detail-modal-body" class="p-6 sm:p-8 clear-both">
+        <!-- 動態填入商品海報放大圖與創意吃法詳情 -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 店長圖庫管理 / 本機圖片預覽抽屜 ==================== -->
+  <div id="manager-drawer" class="fixed inset-0 z-50 hidden">
+    <div onclick="toggleManagerDrawer(false)" class="fixed inset-0 bg-black/50 backdrop-blur-xs"></div>
+    <div class="fixed inset-y-0 right-0 max-w-xl w-full bg-cream shadow-2xl flex flex-col border-l border-[#E2D8C9]">
+      <!-- 標題 -->
+      <div class="px-5 py-4 bg-white border-b border-[#E5DCCE] flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="text-lg">🖼️</span>
+          <div>
+            <h3 class="font-serif font-bold text-lg text-coffee">店長圖庫管理 & GitHub 部署對照</h3>
+            <p class="text-[11px] text-coffeeLight">可在此直接選取電腦裡的8張海報圖片進行本機即時預覽</p>
+          </div>
+        </div>
+        <button onclick="toggleManagerDrawer(false)" class="p-2 rounded-full hover:bg-oat text-coffeeLight hover:text-coffee">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- 說明與一鍵重設區 -->
+      <div class="px-5 py-3 bg-oat/90 border-b border-[#E5DCCE] flex flex-wrap items-center justify-between gap-2 text-xs">
+        <span class="text-coffee">💡 上傳 GitHub 時，請建立 <code class="bg-white px-1.5 py-0.5 rounded font-mono text-caramelDark font-bold">images/</code> 資料夾並依下表命名圖片</span>
+        <button onclick="clearLocalPreviews()" class="px-3 py-1 rounded-full bg-white hover:bg-cream border border-[#DED3C3] text-coffeeLight hover:text-berry transition-colors">
+          清除本機預覽圖
+        </button>
+      </div>
+
+      <!-- 8款商品圖片對照與本機上傳預覽清單 -->
+      <div id="manager-list" class="flex-1 overflow-y-auto p-5 space-y-3">
+        <!-- 由 JS 動態生成 8 項對照表與檔案選取器 -->
+      </div>
+
+      <!-- 底部 GitHub Pages 快速指南 -->
+      <div class="p-4 bg-white border-t border-[#E5DCCE] text-xs text-coffeeLight space-y-1.5">
+        <p class="font-bold text-coffee">🚀 GitHub Pages 上架步驟：</p>
+        <p>1. 建立 GitHub Repository → 上傳 <code class="bg-oat px-1 rounded font-mono text-coffee">index.html</code> 與整個 <code class="bg-oat px-1 rounded font-mono text-coffee">images/</code> 資料夾（內含8張jpg）。</p>
+        <p>2. 進入 Repo 的 <strong>Settings → Pages → Branch 選 main</strong> 並 Save，約 1 分鐘即可取得公開網址！</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 右側滑出式購物車抽屜 ==================== -->
+  <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
+    <!-- 背景遮罩 -->
+    <div onclick="toggleCart(false)" class="fixed inset-0 bg-black/45 backdrop-blur-xs transition-opacity"></div>
+
+    <!-- 抽屜主體 -->
+    <div class="fixed inset-y-0 right-0 max-w-md w-full bg-cream shadow-2xl flex flex-col border-l border-[#E2D8C9]">
+      <!-- 抽屜標題 -->
+      <div class="px-5 py-4 bg-white border-b border-[#E5DCCE] flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="text-lg">🛍️</span>
+          <h3 class="font-serif font-bold text-lg text-coffee">我的甜品購物車</h3>
+        </div>
+        <button onclick="toggleCart(false)" class="p-2 rounded-full hover:bg-oat text-coffeeLight hover:text-coffee">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- 滿額免運進度條 -->
+      <div class="px-5 py-3 bg-oat/95 border-b border-[#E5DCCE]">
+        <div class="flex items-center justify-between text-xs font-medium mb-1.5">
+          <span id="shipping-tip" class="text-coffee">再湊 NT$ 799 享冷凍宅配免運！</span>
+          <span id="shipping-percent" class="text-sageDark font-bold">0%</span>
+        </div>
+        <div class="w-full h-2.5 bg-white rounded-full overflow-hidden border border-[#DED3C3]">
+          <div id="shipping-bar" class="h-full bg-sage transition-all duration-300 rounded-full" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- 購物車內容捲動區 -->
+      <div class="flex-1 overflow-y-auto p-5 space-y-5">
+        <!-- 商品清單 -->
+        <div id="cart-items-container" class="space-y-3">
+          <!-- 動態渲染購物車項目 -->
+        </div>
+
+        <!-- 結帳表單區 -->
+        <div id="checkout-form-section" class="hidden space-y-4 pt-4 border-t border-[#DED3C3]">
+          <h4 class="font-bold text-coffee text-sm flex items-center gap-1.5">
+            <span>📋</span> <span>取貨方式與訂購資訊</span>
+          </h4>
+
+          <!-- 取貨方式選擇 -->
+          <div class="grid grid-cols-2 gap-2.5">
+            <label class="cursor-pointer">
+              <input type="radio" name="delivery" value="delivery" checked onchange="updateCartUI()" class="peer sr-only" />
+              <div class="p-3 rounded-2xl bg-white border border-[#DED3C3] peer-checked:border-caramel peer-checked:bg-caramel/10 transition-all text-center">
+                <span class="block text-sm font-bold text-coffee">❄️ 冷凍宅配</span>
+                <span class="block text-[11px] text-coffeeLight mt-0.5">滿 $799 免運 (未滿 +$160)</span>
+              </div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="delivery" value="pickup" onchange="updateCartUI()" class="peer sr-only" />
+              <div class="p-3 rounded-2xl bg-white border border-[#DED3C3] peer-checked:border-sage peer-checked:bg-sage/15 transition-all text-center">
+                <span class="block text-sm font-bold text-coffee">🤝 北屯面交自取</span>
+                <span class="block text-[11px] text-sageDark font-medium mt-0.5">台中北屯指定點免運費</span>
+              </div>
+            </label>
+          </div>
+
+          <!-- 訂購人表單 -->
+          <div class="space-y-2.5">
+            <div>
+              <label class="block text-xs font-medium text-coffee mb-1">訂購人姓名 *</label>
+              <input type="text" id="buyer-name" placeholder="例如：陳小姐" class="w-full px-3.5 py-2 rounded-xl bg-white border border-[#DED3C3] text-sm focus:outline-none focus:border-caramel" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-coffee mb-1">聯絡電話 / LINE 名稱 *</label>
+              <input type="text" id="buyer-phone" placeholder="例如：0912-345-678 / LINE: Amy" class="w-full px-3.5 py-2 rounded-xl bg-white border border-[#DED3C3] text-sm focus:outline-none focus:border-caramel" />
+            </div>
+            <div id="address-field">
+              <label class="block text-xs font-medium text-coffee mb-1">收件地址（冷凍宅配必填）</label>
+              <input type="text" id="buyer-address" placeholder="請輸入縣市與完整配送地址" class="w-full px-3.5 py-2 rounded-xl bg-white border border-[#DED3C3] text-sm focus:outline-none focus:border-caramel" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-coffee mb-1">訂單備註（選填）</label>
+              <input type="text" id="buyer-note" placeholder="例如：希望週末到貨、北屯面交方便時段..." class="w-full px-3.5 py-2 rounded-xl bg-white border border-[#DED3C3] text-sm focus:outline-none focus:border-caramel" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 購物車底部結帳計算與按鈕 -->
+      <div id="cart-footer" class="hidden p-5 bg-white border-t border-[#E5DCCE] space-y-3">
+        <div class="space-y-1 text-sm">
+          <div class="flex justify-between text-coffeeLight">
+            <span>商品小計</span>
+            <span id="subtotal-amount">NT$ 0</span>
+          </div>
+          <div class="flex justify-between text-coffeeLight">
+            <span>運費</span>
+            <span id="shipping-amount">NT$ 0</span>
+          </div>
+          <div class="flex justify-between text-base font-bold text-coffee pt-1.5 border-t border-dashed border-[#E2D8C9]">
+            <span>應付總金額</span>
+            <span id="total-amount" class="text-caramelDark text-lg">NT$ 0</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 gap-2 pt-1">
+          <button onclick="copyOrderToLine()" class="w-full py-2.5 px-4 rounded-full bg-sage hover:bg-sageDark text-white font-medium text-sm flex items-center justify-center gap-1.5 shadow-xs transition-all active:scale-98">
+            <span>📋 一鍵複製 LINE 團購訂單明細</span>
+          </button>
+          <button onclick="submitOrder()" class="w-full py-2.5 px-4 rounded-full bg-caramel hover:bg-caramelDark text-white font-bold text-sm shadow-xs transition-all active:scale-98">
+            <span>確認建立訂單並複製明細</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 訂單建立成功提示彈窗 ==================== -->
+  <div id="success-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/55 backdrop-blur-xs">
+    <div class="bg-cream rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-[#E2D8C9] text-center space-y-4">
+      <div class="w-16 h-16 rounded-full bg-sage/20 text-sage mx-auto flex items-center justify-center text-3xl">
+        🎉
+      </div>
+      <h3 class="font-serif font-bold text-2xl text-coffee">訂單明細已複製完成！</h3>
+      <p class="text-sm text-coffeeLight leading-relaxed">
+        系統已將您的完整團購訂單複製到剪貼簿，請直接開啟 <strong>LINE</strong> 貼上傳送給團主即可完成下單！
+      </p>
+      <div id="success-summary" class="bg-white p-4 rounded-2xl border border-[#DED3C3] text-left text-xs text-coffee font-mono whitespace-pre-wrap max-h-48 overflow-y-auto"></div>
+      <div class="pt-2 flex flex-col sm:flex-row gap-2.5">
+        <button onclick="copyLastOrderText()" class="flex-1 py-2.5 px-4 rounded-full bg-sage text-white text-sm font-medium hover:bg-sageDark">再次複製明細</button>
+        <button onclick="closeSuccessModal()" class="flex-1 py-2.5 px-4 rounded-full bg-coffee text-white text-sm font-medium">完成並關閉</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 輕量 Toast 訊息通知 ==================== -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-3">
+    <div id="toast-msg" class="bg-coffee text-white text-xs sm:text-sm font-medium px-5 py-3 rounded-full shadow-lg flex items-center gap-2">
+      <span>✅ 已加入購物車</span>
+    </div>
+  </div>
+
+  <!-- ==================== JavaScript 邏輯控制 ==================== -->
+  <script>
+    // 1. 完整 8 款商品資料庫（嚴格對應價格、規格、指定圖片路徑與海報吃法）
+    const PRODUCTS = [
+      {
+        id: 'lotus-soup',
+        name: '銀耳蓮子湯',
+        category: 'soup_combo',
+        categoryLabel: '招牌甜湯/綜合',
+        price: 65,
+        priceRange: '$65～$70',
+        spec: '500ml / 真空包',
+        badge: '古法熬煮 500ml大碗',
+        image: 'images/lotus-soup.jpg',
+        bgGradient: 'from-[#F5E6D3] to-[#EAD1B3]',
+        svgArt: `
+          <svg viewBox="0 0 120 120" class="w-20 h-20 drop-shadow-xs">
+            <circle cx="60" cy="60" r="52" fill="#FFFDF9" opacity="0.85"/>
+            <path d="M24 58 C24 82, 96 82, 96 58 Z" fill="#D97736"/>
+            <ellipse cx="60" cy="58" rx="36" ry="11" fill="#F6D59E"/>
+            <circle cx="48" cy="57" r="5" fill="#FFF7E2"/>
+            <circle cx="68" cy="59" r="5" fill="#FFF7E2"/>
+            <ellipse cx="58" cy="54" rx="5.5" ry="3.5" fill="#8C2D2D"/>
+            <circle cx="75" cy="54" r="2.5" fill="#E0532C"/>
+            <path d="M45 38 Q48 30 45 24 M60 35 Q63 27 60 21 M75 38 Q78 30 75 24" stroke="#856A5D" stroke-width="2" fill="none" stroke-linecap="round"/>
+          </svg>`,
+        subtitle: '溫潤養生一碗剛剛好｜清甜不膩．養顏暖心',
+        description: '嚴選銀耳、蓮子、紅棗、枸杞、桂圓五大天然食材古法熬煮，膠質濃郁滑順、清甜不膩口。500ml 飽足大容量真空包裝，加熱即食或冰鎮享用，喝下去的是滿滿的溫柔。',
+        ingredients: ['銀耳（滋潤養顏）', '蓮子（安神養心）', '紅棗（補氣養血）', '枸杞（明目滋補）', '桂圓（暖心養氣）'],
+        waysTitle: '2 種享受方式．四季皆宜',
+        ways: [
+          { title: '1. 暖心熱甜湯', desc: '隔水加熱或倒入碗中微波 2 分鐘，暖胃又滋補。' },
+          { title: '2. 冰鎮養顏飲', desc: '冷藏後直接倒出享用，清甜滑順、夏日消暑聖品。' }
+        ]
+      },
+      {
+        id: 'mixed-boba',
+        name: '綜合粉圓',
+        category: 'soup_combo',
+        categoryLabel: '招牌甜湯/綜合',
+        price: 60,
+        priceRange: '$60～$65',
+        spec: '300ml / 真空包',
+        badge: '一包全滿足．超人氣',
+        image: 'images/mixed-boba.jpg',
+        bgGradient: 'from-[#EFE0D0] to-[#DEC5AC]',
+        svgArt: `
+          <svg viewBox="0 0 120 120" class="w-20 h-20 drop-shadow-xs">
+            <circle cx="60" cy="60" r="52" fill="#FFFDF9" opacity="0.85"/>
+            <path d="M25 60 C25 85, 95 85, 95 60 Z" fill="#5C4033"/>
+            <ellipse cx="60" cy="60" rx="35" ry="11" fill="#E8C7A5"/>
+            <rect x="40" y="51" width="11" height="9" rx="3" fill="#F2A93B"/>
+            <rect x="52" y="49" width="11" height="9" rx="3" fill="#C49AC7"/>
+            <circle cx="68" cy="54" r="4" fill="#4A2E1B"/>
+            <circle cx="75" cy="58" r="4" fill="#4A2E1B"/>
+            <circle cx="48" cy="62" r="4.5" fill="#9E4747"/>
+            <circle cx="61" cy="63" r="4.5" fill="#6B7F59"/>
+          </svg>`,
+        subtitle: '珍珠＋芋圓＋地瓜圓＋紅豆＋綠豆＋花豆一包滿足',
+        description: '選擇障礙救星！一包集結 Q 彈珍珠、雙色芋圓與地瓜圓、綿密紅豆、清香綠豆與飽滿花豆，真材實料真空鎖鮮，加熱後加入鮮奶、豆漿或剉冰就是一碗豐盛甜品。',
+        ingredients: ['Q彈黑糖珍珠', '大甲芋圓', '台農地瓜圓', '綿密紅豆', '清香綠豆', '飽滿花豆'],
+        waysTitle: '3 種澎湃吃法．免備料超省時',
+        ways: [
+          { title: '1. 綜合鮮奶甜湯', desc: '加熱後倒入冰鮮奶或無糖豆漿，秒變甜品店招牌。' },
+          { title: '2. 黑糖綜合剉冰', desc: '鋪在刨冰上淋上黑糖水或煉乳，口感層次超豐富。' },
+          { title: '3. 暖胃八寶甜粥', desc: '搭配熱桂圓湯或黑糖薑湯，冬天來一碗幸福感滿分。' }
+        ]
+      },
+      {
+        id: 'lemon-cube',
+        name: '檸檬冰磚',
+        category: 'drink_ice',
+        categoryLabel: '鮮榨飲品冰磚',
+        price: 120,
+        priceRange: '$120～$140',
+        spec: '1包10顆 (每顆28ml，共280ml)',
+        badge: '100%新鮮檸檬原汁',
+        image: 'images/lemon-cube.jpg',
+        bgGradient: 'from-[#F3F7D4] to-[#E0EBA9]',
+        svgArt: `
+          <svg viewBox="0 0 120 120" class="w-20 h-20 drop-shadow-xs">
+            <circle cx="60" cy="60" r="52" fill="#FFFDF9" opacity="0.85"/>
+            <rect x="34" y="34" width="32" height="32" rx="7" fill="#F7E879" stroke="#D4C242" stroke-width="2"/>
+            <rect x="54" y="50" width="32" height="32" rx="7" fill="#FCEF96" stroke="#D4C242" stroke-width="2"/>
+            <circle cx="42" cy="76" r="14" fill="#6B7F59"/>
+            <circle cx="42" cy="76" r="11" fill="#EBF2B3"/>
+            <path d="M42 66 L42 86 M32 76 L52 76 M35 69 L49 83 M49 69 L35 83" stroke="#6B7F59" stroke-width="1.5"/>
+          </svg>`,
+        subtitle: '禾鼎嚴選鮮榨原汁急凍鎖鮮｜1包10顆．每顆28ml',
+        description: '嚴選台灣新鮮檸檬鮮榨原汁急速冷凍鎖鮮，每包 10 顆（每顆 28ml，共 280ml）。不用切檸檬、不沾手，丟入開水、氣泡水、紅茶或蜂蜜水中，30 秒還原現榨清爽檸檬飲！',
+        ingredients: ['100% 新鮮檸檬原汁', '急凍鎖鮮無添加'],
+        waysTitle: '4 種清爽特調．隨時來一杯',
+        ways: [
+          { title: '1. 蜂蜜檸檬水', desc: '1 顆檸檬冰磚＋300ml 冷開水＋少許蜂蜜，酸甜解膩。' },
+          { title: '2. 西西里檸檬咖啡', desc: '1 顆檸檬冰磚＋冰美式咖啡＋氣泡水，輕鬆做出咖啡廳特調。' },
+          { title: '3. 港式凍檸茶', desc: '直接放入冰紅茶或無糖綠茶中，茶香與果香完美融合。' },
+          { title: '4. 檸檬氣泡飲', desc: '搭配冰涼氣泡水與薄荷葉，餐後去油解膩首選。' }
+        ]
+      },
+      {
+        id: 'barley',
+        name: '熟薏仁',
+        category: 'cooked_toppings',
+        categoryLabel: '百搭熟料系列',
+        price: 45,
+        priceRange: '$45～$55',
+        spec: '300ml / 真空包',
+        badge: '加熱即食．真空鎖鮮',
+        image: 'images/barley.jpg',
+        bgGradient: 'from-[#F5EFE6] to-[#E6DBC8]',
+        svgArt: `
+          <svg viewBox="0 0 120 120" class="w-20 h-20 drop-shadow-xs">
+            <circle cx="60" cy="60" r="52" fill="#FFFDF9" opacity="0.85"/>
+            <path d="M26 60 C26 84, 94 84, 94 60 Z" fill="#856A5D"/>
+            <ellipse cx="60" cy="60" rx="34" ry="10" fill="#F5EFE6"/>
+            <ellipse cx="48" cy="58" rx="5" ry="3.5" fill="#E6D7C3" stroke="#C4B299" stroke-width="1"/>
+            <ellipse cx="60" cy="56" rx="5" ry="3.5" fill="#F2E6D5" stroke="#C4B299" stroke-width="1"/>
+            <ellipse cx="72" cy="59" rx="5" ry="3.5" fill="#E6D7C3" stroke="#C4B299" stroke-width="1"/>
+            <ellipse cx="55" cy="63" rx="5" ry="3.5" fill="#F2E6D5" stroke="#C4B299" stroke-width="1"/>
+            <ellipse cx="67" cy="63" rx="5" ry="3.5" fill="#E6D7C3" stroke="#C4B299" stroke-width="1"/>
+          </svg>`,
+        subtitle: '一碗暖心的天然好滋味｜營養豐富輕鬆養生',
+        description: '嚴選飽滿大薏仁，煮熟後真空鎖鮮包裝，保留最原始的穀物營養與清香。加熱即食免浸泡免顧火，附 5 種創意吃法讓健康輕鬆融入每天生活。',
+        ingredients: ['嚴選飽滿熟薏仁', '天然食材無添加'],
+        waysTitle: '一包熟薏仁．5 種吃法',
+        ways: [
+          { title: '1. 薏仁牛奶', desc: '熟薏仁＋鮮奶，冰冰涼涼超順口，倒入牛奶冰一下就好喝！' },
+          { title: '2. 蜂蜜薏仁', desc: '熟薏仁＋蜂蜜，自然甜味簡單又好吃，一天一碗甜蜜滿分。' },
+          { title: '3. 薏仁豆漿', desc: '熟薏仁＋無糖豆漿，豆香＋薏仁口感飽足感滿滿，早餐下午茶都適合！' },
+          { title: '4. 薏仁優格', desc: '熟薏仁＋優格＋水果，清爽無負擔，搭配各種水果更好吃。' },
+          { title: '5. 熟薏仁甜湯', desc: '熟薏仁＋黑糖／冰糖，簡單煮一煮就是一碗溫暖療癒甜湯。' }
+        ]
+      },
+      {
+        id: 'mung-bean',
+        name: '熟綠豆',
+        category: 'cooked_toppings',
+        categoryLabel: '百搭熟料系列',
+        price: 45,
+        priceRange: '$45～$55',
+        spec: '300ml / 真空包',
+        badge: '加熱即食．真空鎖鮮',
+        image: 'images/mung-bean.jpg',
+        bgGradient: 'from-[#E9F0E1] to-[#D2E2C3]',
+        svgArt: `
+          <svg viewBox="0 0 120 120" class="w-20 h-20 drop-shadow-xs">
+            <circle cx="60" cy="60" r="52" fill="#FFFDF9" opacity="0.85"/>
+            <path d="M26 60 C26 84, 94 84, 94 60 Z" fill="#536643"/>
+            <ellipse cx="60" cy="60" rx="34" ry="10" fill="#A3B88C"/>
+            <circle cx="48" cy="58" r="4" fill="#6B7F59"/>
+            <circle cx="58" cy="56" r="4" fill="#7D9468"/>
+            <circle cx="69" cy="58" r="4" fill="#6B7F59"/>
+            <circle cx="53" cy="63" r="4" fill="#7D9468"/>
+            <circle cx="64" cy="63" r="4" fill="#6B7F59"/>
+          </svg>`,
+        subtitle: '精心蒸煮真空鎖鮮｜保留最香醇的豐富綠豆風味',
+        description: '嚴選優質飽滿綠豆，精心蒸煮至粒粒綿密鬆軟後真空包裝，無人工添加物、富含植物性蛋白質，加熱即食超方便，夏天消暑冬天暖心。',
+        ingredients: ['嚴選優質飽滿綠豆', '天然食材無添加'],
+        waysTitle: '一包熟綠豆．5 種心動吃法',
+        ways: [
+          { title: '1. 綠豆牛奶', desc: '熟綠豆＋鮮奶，倒入牛奶冰一下就好喝，一杯溫暖綠豆奶元氣滿滿。' },
+          { title: '2. 綠豆湯', desc: '熟綠豆＋熱水，隨時享用清甜綠豆湯，冬日暖心！' },
+          { title: '3. 綠豆抹茶', desc: '熟綠豆＋抹茶粉＋鮮奶，抹茶香甜與綠豆綿密完美契合。' },
+          { title: '4. 黑糖綠豆剉冰', desc: '搭配剉冰，夏天清涼消暑最對味。' },
+          { title: '5. 綠豆沙牛奶', desc: '熟綠豆＋牛奶＋冰塊，放入果汁機即可製作濃郁冰沙！' }
+        ]
+      },
+      {
+        id: 'red-bean',
+        name: '熟紅豆',
+        category: 'cooked_toppings',
+        categoryLabel: '百搭熟料系列',
+        price: 45,
+        priceRange: '$45～$55',
+        spec: '300ml / 真空包',
+        badge: '加熱即食．真空鎖鮮',
+        image: 'images/red-bean.jpg',
+        bgGradient: 'from-[#F5E3E3] to-[#E5C5C5]',
+        svgArt: `
+          <svg viewBox="0 0 120 120" class="w-20 h-20 drop-shadow-xs">
+            <circle cx="60" cy="60" r="52" fill="#FFFDF9" opacity="0.85"/>
+            <path d="M26 60 C26 84, 94 84, 94 60 Z" fill="#7A2E2E"/>
+            <ellipse cx="60" cy="60" rx="34" ry="10" fill="#C27878"/>
+            <ellipse cx="48" cy="58" rx="4.5" ry="3.2" fill="#8C2D2D"/>
+            <ellipse cx="59" cy="56" rx="4.5" ry="3.2" fill="#9E4747"/>
+            <ellipse cx="70" cy="58" rx="4.5" ry="3.2" fill="#8C2D2D"/>
+            <ellipse cx="54" cy="63" rx="4.5" ry="3.2" fill="#9E4747"/>
+            <ellipse cx="65" cy="63" rx="4.5" ry="3.2" fill="#8C2D2D"/>
+          </svg>`,
+        subtitle: '粒粒綿密香醇｜加熱即食保留最香醇的紅豆風味',
+        description: '嚴選優質飽滿紅豆，精心蒸煮出濃郁豆香且保有完整顆粒口感，真空鎖鮮包裝，無論搭宇治抹茶、塗抹吐司或煮烤麻糬紅豆湯都超療癒。',
+        ingredients: ['嚴選優質飽滿紅豆', '天然食材無添加'],
+        waysTitle: '一包熟紅豆．5 種心動吃法',
+        ways: [
+          { title: '1. 紅豆牛奶', desc: '熟紅豆＋鮮奶，倒入牛奶冰一下就好喝，一杯溫暖紅豆奶元氣滿滿。' },
+          { title: '2. 蜂蜜紅豆吐司', desc: '熟紅豆＋蜂蜜＋吐司，抹上紅豆蜂蜜醬香甜又滿足，是絕配！' },
+          { title: '3. 宇治紅豆抹茶', desc: '熟紅豆＋抹茶粉＋鮮奶，抹茶苦甜與紅豆綿密完美契合。' },
+          { title: '4. 黑糖紅豆剉冰', desc: '熟紅豆＋剉冰＋黑糖／煉乳，清涼消暑夏天必備甜品。' },
+          { title: '5. 烤麻糬紅豆湯', desc: '熟紅豆湯＋烤麻糬，加點麻糬傳統美味最對味，溫暖心意的療癒甜點。' }
+        ]
+      },
+      {
+        id: 'boba',
+        name: '熟粉圓',
+        category: 'cooked_toppings',
+        categoryLabel: '百搭熟料系列',
+        price: 45,
+        priceRange: '$45～$55',
+        spec: '300ml / 真空包',
+        badge: '免熬煮．Q彈有嚼勁',
+        image: 'images/boba.jpg',
+        bgGradient: 'from-[#EFE4D8] to-[#DEC7B0]',
+        svgArt: `
+          <svg viewBox="0 0 120 120" class="w-20 h-20 drop-shadow-xs">
+            <circle cx="60" cy="60" r="52" fill="#FFFDF9" opacity="0.85"/>
+            <path d="M40 34 L45 86 C45 90, 75 90, 75 86 L80 34 Z" fill="#F2DEC4" stroke="#856A5D" stroke-width="2"/>
+            <line x1="65" y1="22" x2="58" y2="75" stroke="#D97736" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="51" cy="79" r="3.8" fill="#3D2618"/>
+            <circle cx="60" cy="80" r="3.8" fill="#3D2618"/>
+            <circle cx="68" cy="78" r="3.8" fill="#3D2618"/>
+            <circle cx="55" cy="72" r="3.8" fill="#4F3220"/>
+            <circle cx="64" cy="72" r="3.8" fill="#4F3220"/>
+          </svg>`,
+        subtitle: '優質木薯澱粉製作｜加熱即食免熬煮保留自然香氣',
+        description: '省去在爐火前熬煮 40 分鐘的麻煩！嚴選優質木薯澱粉製作，熟化真空包裝，加熱即食免熬煮，立刻擁有 Q 彈有嚼勁、香甜濃郁的手搖飲靈魂珍珠。',
+        ingredients: ['優質木薯澱粉', '天然無添加．Q彈有嚼勁'],
+        waysTitle: '4 種珍珠吃法．每天換口味',
+        ways: [
+          { title: '1. 經典珍珠奶茶', desc: '加入紅茶與鮮奶，做成手搖店級 Q 彈奶茶。' },
+          { title: '2. 黑糖珍珠鮮奶', desc: '珍珠搭配黑糖與鮮奶，香濃滑順。' },
+          { title: '3. 珍珠優格杯', desc: '加入原味優格與新鮮水果，酸甜 Q 彈。' },
+          { title: '4. 咖啡珍珠', desc: '加入冰咖啡或拿鐵，增加 Q 彈口感。' }
+        ]
+      },
+      {
+        id: 'taro-ball',
+        name: '熟地瓜圓芋圓',
+        category: 'cooked_toppings',
+        categoryLabel: '百搭熟料系列',
+        price: 70,
+        priceRange: '$70～$80',
+        spec: '300ml / 真空包',
+        badge: '大甲芋頭×台農地瓜',
+        image: 'images/taro-ball.jpg',
+        bgGradient: 'from-[#EFE3EE] to-[#DEC8DF]',
+        svgArt: `
+          <svg viewBox="0 0 120 120" class="w-20 h-20 drop-shadow-xs">
+            <circle cx="60" cy="60" r="52" fill="#FFFDF9" opacity="0.85"/>
+            <path d="M26 62 C26 85, 94 85, 94 62 Z" fill="#7A5478"/>
+            <ellipse cx="60" cy="62" rx="34" ry="10" fill="#EAD7EA"/>
+            <rect x="40" y="51" width="13" height="11" rx="4" fill="#B589B8"/>
+            <rect x="55" y="48" width="13" height="11" rx="4" fill="#F2A93B"/>
+            <rect x="69" y="52" width="13" height="11" rx="4" fill="#B589B8"/>
+            <rect x="47" y="58" width="13" height="11" rx="4" fill="#F2A93B"/>
+            <rect x="61" y="58" width="13" height="11" rx="4" fill="#B589B8"/>
+          </svg>`,
+        subtitle: '嚴選大甲芋頭與台農地瓜｜口感Q彈有嚼勁',
+        description: '嚴選大甲優質芋頭與台農香甜地瓜製作，保留自然食材香氣，口感 Q 彈軟糯有嚼勁。熟化真空包裝，加熱即可食用，附 5 種創意吃法美味加倍。',
+        ingredients: ['嚴選大甲芋頭', '台農香甜地瓜', '天然無添加'],
+        waysTitle: '多種吃法．美味加倍（5種推薦）',
+        ways: [
+          { title: '1. 熱甜湯', desc: '加熱後直接食用，暖心暖胃最經典的吃法，簡單又滿足。' },
+          { title: '2. 冰涼甜品', desc: '搭配剉冰、紅豆、仙草，淋上煉乳或黑糖，夏天必備清涼消暑超療癒！' },
+          { title: '3. 芋圓鮮奶', desc: '倒入牛奶或豆漿，秒變芋圓牛奶超順口，就是一杯清爽的午茶飲品。' },
+          { title: '4. 創意甜點', desc: '搭配冰淇淋、燕麥、布丁，加冰淇淋風味更升級，各種甜點都很搭！' },
+          { title: '5. 入菜料理', desc: '也能加入甜粥、湯品、燉品中，鹹甜都好吃創意無限，讓料理更有層次。' }
+        ]
+      }
+    ];
+
+    // 狀態管理
+    let currentCategory = 'all';
+    let currentSearch = '';
+    let cart = JSON.parse(localStorage.getItem('heding_cart_v3') || '[]');
+    // 本機暫存圖片預覽（Blob URLs，方便版主本機測試海報圖）
+    let localPreviewMap = {};
+    let lastSubmittedOrderText = '';
+
+    const FREE_SHIPPING_THRESHOLD = 799;
+    const SHIPPING_FEE = 160;
+
+    // 初始化渲染
+    document.addEventListener('DOMContentLoaded', () => {
+      renderProducts();
+      renderManagerList();
+      updateCartUI();
+    });
+
+    // 取得商品當前應顯示的圖片來源（優先使用店長本機預覽圖，否則使用相對路徑 images/xxx.jpg）
+    function getProductImageSrc(product) {
+      return localPreviewMap[product.id] || product.image;
+    }
+
+    // 渲染商品列表
+    function renderProducts() {
+      const grid = document.getElementById('product-grid');
+      const emptyBox = document.getElementById('empty-search');
+
+      const filtered = PRODUCTS.filter(p => {
+        const matchCat = currentCategory === 'all' || p.category === currentCategory;
+        const kw = currentSearch.trim().toLowerCase();
+        if (!kw) return matchCat;
+        const inWays = p.ways.some(w => w.title.toLowerCase().includes(kw) || w.desc.toLowerCase().includes(kw));
+        return matchCat && (
+          p.name.toLowerCase().includes(kw) ||
+          p.description.toLowerCase().includes(kw) ||
+          p.spec.toLowerCase().includes(kw) ||
+          inWays
+        );
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyBox.classList.remove('hidden');
+        return;
+      }
+
+      emptyBox.classList.add('hidden');
+      grid.innerHTML = filtered.map(product => {
+        const imgSrc = getProductImageSrc(product);
+        return `
+        <article class="bg-white rounded-3xl border border-[#E8DEC9] overflow-hidden shadow-xs hover:shadow-md transition-all duration-300 flex flex-col group">
+          <!-- 商品視覺圖區（預設讀取 images/xxx.jpg，失敗時自動無縫降級為精美 SVG 插畫與檔名提示） -->
+          <div class="relative aspect-[4/3] bg-gradient-to-br ${product.bgGradient} overflow-hidden cursor-pointer" onclick="openDetailModal('${product.id}')">
+            <img 
+              src="${imgSrc}" 
+              alt="${product.name}" 
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+            />
+            <!-- 精美 SVG 食物插畫與檔名提示降級區塊 -->
+            <div class="hidden w-full h-full flex flex-col items-center justify-center p-4 text-center select-none">
+              <div class="group-hover:scale-110 transition-transform duration-300">
+                ${product.svgArt}
+              </div>
+              <span class="font-serif font-bold text-base text-coffee mt-1.5">${product.name}</span>
+              <span class="text-[10px] font-mono text-coffeeLight bg-white/80 px-2 py-0.5 rounded-full mt-1 border border-[#E2D8C9]">
+                ${product.image}
+              </span>
+            </div>
+
+            <!-- 左上角特色標籤 -->
+            <span class="absolute top-3 left-3 bg-white/95 backdrop-blur-xs text-coffee text-[11px] font-bold px-2.5 py-1 rounded-full shadow-xs border border-[#E8DEC9]">
+              ${product.badge}
+            </span>
+
+            <!-- 右下角容量標籤 -->
+            <span class="absolute bottom-3 right-3 bg-coffee/85 text-cream text-[11px] font-medium px-2.5 py-1 rounded-full">
+              ${product.spec}
+            </span>
+          </div>
+
+          <!-- 商品資訊內容 -->
+          <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-medium text-sageDark bg-sage/10 px-2 py-0.5 rounded-md">${product.categoryLabel}</span>
+                <span class="text-[11px] text-coffeeLight">建議售價 ${product.priceRange}</span>
+              </div>
+              <h3 onclick="openDetailModal('${product.id}')" class="font-serif font-bold text-lg text-coffee mt-2 cursor-pointer hover:text-caramelDark transition-colors">
+                ${product.name}
+              </h3>
+              <p class="text-xs text-coffeeLight mt-1.5 line-clamp-2 leading-relaxed">
+                ${product.description}
+              </p>
+            </div>
+
+            <!-- 價格與按鈕操作區 -->
+            <div class="pt-3 border-t border-[#F0E8DC] space-y-3">
+              <div class="flex items-baseline justify-between">
+                <div>
+                  <span class="text-xs text-coffeeLight">團購價</span>
+                  <span class="text-xl font-bold text-caramelDark ml-1">NT$ ${product.price}</span>
+                </div>
+                <button onclick="openDetailModal('${product.id}')" class="text-xs font-medium text-coffee hover:text-caramelDark underline underline-offset-4">
+                  查看吃法與細節
+                </button>
+              </div>
+
+              <button onclick="addToCart('${product.id}')" class="w-full py-2.5 px-4 rounded-full bg-coffee hover:bg-caramel text-white text-sm font-medium flex items-center justify-center gap-1.5 transition-colors active:scale-95 shadow-xs">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                </svg>
+                <span>加入購物車</span>
+              </button>
+            </div>
+          </div>
+        </article>
+      `}).join('');
+    }
+
+    // 分類篩選
+    function filterProducts(category) {
+      currentCategory = category;
+      document.querySelectorAll('.cat-btn').forEach(btn => {
+        const isTarget = btn.dataset.cat === category;
+        if (isTarget) {
+          btn.classList.add('bg-coffee', 'text-white', 'shadow-xs');
+          btn.classList.remove('text-coffee', 'bg-oat');
+        } else {
+          btn.classList.remove('bg-coffee', 'text-white', 'shadow-xs');
+          btn.classList.add('text-coffee');
+          if (btn.classList.contains('shrink-0')) {
+            btn.classList.add('bg-oat');
+          }
+        }
+      });
+      renderProducts();
+    }
+
+    // 關鍵字搜尋
+    function handleSearch(val) {
+      currentSearch = val;
+      renderProducts();
+    }
+
+    function resetFilters() {
+      currentSearch = '';
+      document.getElementById('search-input').value = '';
+      filterProducts('all');
+    }
+
+    // 開啟商品詳情與海報放大彈窗 (Lightbox + 創意吃法指南)
+    function openDetailModal(productId) {
+      const p = PRODUCTS.find(item => item.id === productId);
+      if (!p) return;
+
+      const imgSrc = getProductImageSrc(p);
+      const modal = document.getElementById('detail-modal');
+      const body = document.getElementById('detail-modal-body');
+
+      body.innerHTML = `
+        <div class="space-y-6">
+          <!-- 頂部商品海報大圖與概覽 -->
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+            <div class="md:col-span-5 rounded-2xl bg-gradient-to-br ${p.bgGradient} overflow-hidden border border-[#E5DCCE] shadow-xs flex items-center justify-center min-h-[240px]">
+              <img src="${imgSrc}" alt="${p.name}" class="w-full h-auto object-contain" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+              <div class="hidden text-center p-6 flex flex-col items-center">
+                ${p.svgArt}
+                <span class="font-serif font-bold text-lg text-coffee mt-2">${p.name}</span>
+                <span class="text-xs font-mono text-coffeeLight bg-white/80 px-2.5 py-1 rounded-full mt-1.5">${p.image}</span>
+              </div>
+            </div>
+
+            <div class="md:col-span-7 space-y-3">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="bg-sage/15 text-sageDark text-xs font-bold px-3 py-1 rounded-full">${p.categoryLabel}</span>
+                <span class="bg-oat text-coffee text-xs font-medium px-3 py-1 rounded-full">規格：${p.spec}</span>
+              </div>
+              <h3 class="font-serif text-2xl sm:text-3xl font-bold text-coffee">${p.name}</h3>
+              <p class="text-xs sm:text-sm font-medium text-caramelDark">${p.subtitle}</p>
+              <p class="text-sm text-coffeeLight leading-relaxed">${p.description}</p>
+              
+              <!-- 嚴選食材標籤 -->
+              <div class="pt-1">
+                <span class="text-xs font-bold text-coffee block mb-2">🌿 嚴選天然食材：</span>
+                <div class="flex flex-wrap gap-1.5">
+                  ${p.ingredients.map(ing => `
+                    <span class="bg-white border border-[#E2D8C9] text-coffee text-xs px-2.5 py-1 rounded-full">${ing}</span>
+                  `).join('')}
+                </div>
+              </div>
+
+              <div class="pt-3 border-t border-[#E5DCCE] flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <span class="text-xs text-coffeeLight block">建議售價 ${p.priceRange}</span>
+                  <span class="text-2xl font-bold text-caramelDark">團購價 NT$ ${p.price}</span>
+                </div>
+                <button onclick="addToCart('${p.id}'); closeDetailModal();" class="px-6 py-3 rounded-full bg-caramel hover:bg-caramelDark text-white font-bold text-sm shadow-xs active:scale-95 transition-all">
+                  + 立即加入購物車
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 創意吃法指南 -->
+          <div class="bg-white rounded-2xl p-5 border border-[#E5DCCE] space-y-3">
+            <h4 class="font-serif font-bold text-lg text-coffee flex items-center gap-2">
+              <span>✨</span> <span>${p.waysTitle}</span>
+            </h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              ${p.ways.map(w => `
+                <div class="bg-cream/80 rounded-xl p-3.5 border border-[#EAE0D2]">
+                  <div class="font-bold text-sm text-coffee mb-1">${w.title}</div>
+                  <p class="text-xs text-coffeeLight leading-relaxed">${w.desc}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeDetailModal() {
+      const modal = document.getElementById('detail-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // ==================== 店長圖庫管理 / 本機圖片即時預覽邏輯 ====================
+    function toggleManagerDrawer(open) {
+      const drawer = document.getElementById('manager-drawer');
+      if (open) {
+        renderManagerList();
+        drawer.classList.remove('hidden');
+      } else {
+        drawer.classList.add('hidden');
+      }
+    }
+
+    function renderManagerList() {
+      const list = document.getElementById('manager-list');
+      list.innerHTML = PRODUCTS.map(p => {
+        const hasLocal = Boolean(localPreviewMap[p.id]);
+        return `
+          <div class="bg-white p-3.5 rounded-2xl border border-[#E5DCCE] flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-12 h-12 rounded-xl bg-gradient-to-br ${p.bgGradient} overflow-hidden shrink-0 flex items-center justify-center border border-[#EAE0D2]">
+                ${hasLocal 
+                  ? `<img src="${localPreviewMap[p.id]}" class="w-full h-full object-cover" />` 
+                  : `<div class="scale-50">${p.svgArt}</div>`
+                }
+              </div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <span class="font-bold text-sm text-coffee">${p.name}</span>
+                  <span class="text-[11px] text-caramelDark font-bold">$${p.price}</span>
+                </div>
+                <code class="text-[11px] font-mono text-sageDark bg-sage/10 px-2 py-0.5 rounded inline-block mt-1">
+                  ${p.image}
+                </code>
+              </div>
+            </div>
+
+            <label class="shrink-0 cursor-pointer px-3 py-1.5 rounded-full bg-oat hover:bg-caramel hover:text-white text-coffee text-xs font-medium transition-colors border border-[#DED3C3]">
+              <span>${hasLocal ? '更換預覽圖' : '選取海報圖'}</span>
+              <input type="file" accept="image/*" class="hidden" onchange="handleLocalImageSelect('${p.id}', this)" />
+            </label>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function handleLocalImageSelect(productId, inputEl) {
+      const file = inputEl.files && inputEl.files[0];
+      if (!file) return;
+      if (localPreviewMap[productId]) {
+        URL.revokeObjectURL(localPreviewMap[productId]);
+      }
+      localPreviewMap[productId] = URL.createObjectURL(file);
+      renderProducts();
+      renderManagerList();
+      const prod = PRODUCTS.find(p => p.id === productId);
+      showToast(`🖼️ 已載入「${prod.name}」本機預覽圖片！`);
+    }
+
+    function clearLocalPreviews() {
+      Object.values(localPreviewMap).forEach(url => URL.revokeObjectURL(url));
+      localPreviewMap = {};
+      renderProducts();
+      renderManagerList();
+      showToast('已清除本機預覽圖，恢復讀取 images/ 路徑');
+    }
+
+    // ==================== 購物車與結帳邏輯 ====================
+    function addToCart(productId) {
+      const existing = cart.find(item => item.id === productId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ id: productId, qty: 1 });
+      }
+      saveCart();
+      updateCartUI();
+      const product = PRODUCTS.find(p => p.id === productId);
+      showToast(`已將「${product.name}」加入購物車`);
+    }
+
+    function changeQty(productId, delta) {
+      const idx = cart.findIndex(item => item.id === productId);
+      if (idx === -1) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) {
+        cart.splice(idx, 1);
+      }
+      saveCart();
+      updateCartUI();
+    }
+
+    function removeCartItem(productId) {
+      cart = cart.filter(item => item.id !== productId);
+      saveCart();
+      updateCartUI();
+    }
+
+    function saveCart() {
+      localStorage.setItem('heding_cart_v3', JSON.stringify(cart));
+    }
+
+    function updateCartUI() {
+      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById('cart-badge').textContent = totalQty;
+
+      const container = document.getElementById('cart-items-container');
+      const formSection = document.getElementById('checkout-form-section');
+      const footer = document.getElementById('cart-footer');
+
+      let subtotal = 0;
+      cart.forEach(item => {
+        const p = PRODUCTS.find(prod => prod.id === item.id);
+        if (p) subtotal += p.price * item.qty;
+      });
+
+      const deliveryRadio = document.querySelector('input[name="delivery"]:checked');
+      const isPickup = deliveryRadio && deliveryRadio.value === 'pickup';
+      const addressField = document.getElementById('address-field');
+      if (addressField) {
+        addressField.style.display = isPickup ? 'none' : 'block';
+      }
+
+      const tipEl = document.getElementById('shipping-tip');
+      const percentEl = document.getElementById('shipping-percent');
+      const barEl = document.getElementById('shipping-bar');
+
+      if (isPickup) {
+        tipEl.innerHTML = '🤝 已選擇 <strong>台中北屯面交自取</strong>，享免運費優惠！';
+        percentEl.textContent = '免運';
+        barEl.style.width = '100%';
+      } else if (subtotal >= FREE_SHIPPING_THRESHOLD) {
+        tipEl.innerHTML = '🎉 恭喜！已達 <strong>NT$ 799</strong> 冷凍宅配免運門檻！';
+        percentEl.textContent = '100%';
+        barEl.style.width = '100%';
+      } else {
+        const diff = FREE_SHIPPING_THRESHOLD - subtotal;
+        const pct = Math.min(100, Math.round((subtotal / FREE_SHIPPING_THRESHOLD) * 100));
+        tipEl.innerHTML = `再湊 <strong class="text-caramelDark">NT$ ${diff}</strong> 即可享冷凍宅配免運！`;
+        percentEl.textContent = `${pct}%`;
+        barEl.style.width = `${pct}%`;
+      }
+
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-12 bg-white rounded-2xl border border-[#E8DEC9]">
+            <span class="text-4xl block mb-2">🥣</span>
+            <p class="text-coffee font-medium text-sm">購物車目前是空的喔</p>
+            <p class="text-xs text-coffeeLight mt-1">快去挑選幾包暖心養生甜品吧！</p>
+          </div>
+        `;
+        formSection.classList.add('hidden');
+        footer.classList.add('hidden');
+        return;
+      }
+
+      formSection.classList.remove('hidden');
+      footer.classList.remove('hidden');
+
+      container.innerHTML = cart.map(item => {
+        const p = PRODUCTS.find(prod => prod.id === item.id);
+        if (!p) return '';
+        return `
+          <div class="bg-white p-3.5 rounded-2xl border border-[#E8DEC9] flex items-center justify-between gap-2.5">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="w-11 h-11 rounded-xl bg-gradient-to-br ${p.bgGradient} flex items-center justify-center shrink-0 overflow-hidden">
+                <div class="scale-[0.42]">${p.svgArt}</div>
+              </div>
+              <div class="min-w-0">
+                <h5 class="font-bold text-sm text-coffee truncate">${p.name}</h5>
+                <span class="text-[11px] text-coffeeLight block truncate">${p.spec}</span>
+                <span class="text-xs font-bold text-caramelDark">NT$ ${p.price} / 包</span>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button onclick="changeQty('${p.id}', -1)" class="w-7 h-7 rounded-full bg-oat hover:bg-[#E2D8C9] text-coffee font-bold flex items-center justify-center">-</button>
+              <span class="w-6 text-center text-sm font-bold text-coffee">${item.qty}</span>
+              <button onclick="changeQty('${p.id}', 1)" class="w-7 h-7 rounded-full bg-oat hover:bg-[#E2D8C9] text-coffee font-bold flex items-center justify-center">+</button>
+              <button onclick="removeCartItem('${p.id}')" class="ml-1 p-1.5 text-coffeeLight hover:text-berry transition-colors" title="移除商品">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const shippingFee = (isPickup || subtotal >= FREE_SHIPPING_THRESHOLD) ? 0 : SHIPPING_FEE;
+      const total = subtotal + shippingFee;
+
+      document.getElementById('subtotal-amount').textContent = `NT$ ${subtotal}`;
+      document.getElementById('shipping-amount').textContent = shippingFee === 0 ? 'NT$ 0 (免運)' : `NT$ ${shippingFee}`;
+      document.getElementById('total-amount').textContent = `NT$ ${total}`;
+    }
+
+    function toggleCart(open) {
+      const drawer = document.getElementById('cart-drawer');
+      if (open) {
+        updateCartUI();
+        drawer.classList.remove('hidden');
+      } else {
+        drawer.classList.add('hidden');
+      }
+    }
+
+    // 產生格式整齊的 LINE 團購訂單明細
+    function generateOrderText() {
+      const name = document.getElementById('buyer-name').value.trim() || '未填寫';
+      const phone = document.getElementById('buyer-phone').value.trim() || '未填寫';
+      const deliveryVal = document.querySelector('input[name="delivery"]:checked').value;
+      const isPickup = deliveryVal === 'pickup';
+      const address = document.getElementById('buyer-address').value.trim() || '未填寫';
+      const note = document.getElementById('buyer-note').value.trim() || '無';
+
+      let subtotal = 0;
+      const lines = cart.map((item, index) => {
+        const p = PRODUCTS.find(prod => prod.id === item.id);
+        const lineTotal = p.price * item.qty;
+        subtotal += lineTotal;
+        return `${index + 1}. ${p.name} (${p.spec}) x ${item.qty} = $${lineTotal}`;
+      });
+
+      const shippingFee = (isPickup || subtotal >= FREE_SHIPPING_THRESHOLD) ? 0 : SHIPPING_FEE;
+      const total = subtotal + shippingFee;
+
+      return [
+        '🌿【禾鼎手作甜品選物】團購訂單明細',
+        '------------------------------',
+        ...lines,
+        '------------------------------',
+        `商品小計：NT$ ${subtotal}`,
+        `取貨方式：${isPickup ? '台中北屯面交自取 (免運費)' : `冷凍宅配 (運費 $${shippingFee})`}`,
+        `應付總金額：NT$ ${total}`,
+        '------------------------------',
+        `訂購人：${name}`,
+        `聯絡電話/LINE：${phone}`,
+        ...(isPickup ? [] : [`收件地址：${address}`]),
+        `訂單備註：${note}`
+      ].join('\n');
+    }
+
+    // 寫入剪貼簿通用函式（相容 iFrame 與所有瀏覽器）
+    function copyTextToClipboard(text, toastMessage) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        if (toastMessage) showToast(toastMessage);
+      } catch (err) {
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(text);
+          if (toastMessage) showToast(toastMessage);
+        }
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function copyOrderToLine() {
+      if (cart.length === 0) return;
+      const text = generateOrderText();
+      copyTextToClipboard(text, '📋 已複製 LINE 團購訂單明細！可直接貼上傳送');
+    }
+
+    function copyLastOrderText() {
+      if (!lastSubmittedOrderText) return;
+      copyTextToClipboard(lastSubmittedOrderText, '📋 已再次複製訂單明細！');
+    }
+
+    function submitOrder() {
+      const name = document.getElementById('buyer-name').value.trim();
+      const phone = document.getElementById('buyer-phone').value.trim();
+      const isPickup = document.querySelector('input[name="delivery"]:checked').value === 'pickup';
+      const address = document.getElementById('buyer-address').value.trim();
+
+      if (!name || !phone) {
+        showToast('⚠️ 請先填寫「訂購人姓名」與「聯絡電話/LINE」喔！');
+        return;
+      }
+      if (!isPickup && !address) {
+        showToast('⚠️ 選擇冷凍宅配請填寫「收件地址」喔！');
+        return;
+      }
+
+      lastSubmittedOrderText = generateOrderText();
+      copyTextToClipboard(lastSubmittedOrderText, '');
+      document.getElementById('success-summary').textContent = lastSubmittedOrderText;
+
+      // 清空購物車並開啟成功視窗
+      cart = [];
+      saveCart();
+      updateCartUI();
+      toggleCart(false);
+
+      const modal = document.getElementById('success-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeSuccessModal() {
+      const modal = document.getElementById('success-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // 輕量 Toast 通知
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const msgEl = document.getElementById('toast-msg');
+      msgEl.textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-3');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-3');
+      }, 2600);
+    }
+  </script>
+</body>
+</html>
